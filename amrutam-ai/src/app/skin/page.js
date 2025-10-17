@@ -19,8 +19,8 @@ export default function SkinPage() {
       const formData = new FormData();
       formData.append("image", file);
       const res = await fetch("/api/skin", { method: "POST", body: formData });
-      if (!res.ok) throw new Error("Failed to analyze image");
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.error) throw new Error(data?.error || "Failed to analyze image");
       setResult(data);
     } catch (err) {
       setError(err.message);

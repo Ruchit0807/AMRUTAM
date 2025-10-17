@@ -26,8 +26,8 @@ export default function RemedyPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ symptoms: query }),
       });
-      if (!res.ok) throw new Error("Failed to fetch remedies");
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.error) throw new Error(data?.error || "Failed to fetch remedies");
       if (data.text) setText(data.text);
       if (data.structured) setStructured(data.structured);
       if (data.remedies) setResults(data.remedies);

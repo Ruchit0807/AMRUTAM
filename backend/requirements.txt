@@ -1,0 +1,8 @@
+fastapi==0.115.4
+uvicorn[standard]==0.32.0
+torch
+torchvision
+efficientnet_pytorch==0.7.1
+pillow==10.4.0
+requests==2.32.3
+
